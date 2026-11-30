@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SILENT SIGNAL | Early Warning Intelligence</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <div>
+                <h2>SILENT SIGNAL</h2>
+                <span>EARLY WARNING SYSTEM</span>
+            </div>
+        </div>
+        <a href="/" class="back-home-btn">
+    <span>←</span>
+    Back to Home
+</a>
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav>
+            <a href="#overview" class="nav-item active">
+                <span>◈</span> Overview
+            </a>
+
+            <a href="#reports" class="nav-item">
+                <span>▤</span> Signal Reports
+            </a>
+
+            <a href="#warnings" class="nav-item">
+                <span>◉</span> Early Warnings
+            </a>
+
+            <a href="#intelligence" class="nav-item">
+                <span>⌘</span> Intelligence
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="status-dot"></span>
+                <div>
+                    <strong>System Operational</strong>
+                    <small>Monitoring active</small>
+                </div>
+            </div>
+
+            <div class="version">
+                <span>PROTOTYPE v1.0</span>
+                <span>JV4GXS</span>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">INTELLIGENCE CENTER / OVERVIEW</p>
+                <h1>Early Warning Dashboard</h1>
+                <p class="subtitle">
+                    Detecting developing community risks before they escalate.
+                </p>
+            </div>
+
+            <button class="primary-btn" onclick="openModal()">
+                <span>＋</span> Submit Signal
+            </button>
+        </header>
+
+
+        <!-- OVERVIEW -->
+        <section id="overview">
+
+            <div class="section-heading">
+                <div>
+                    <h2>System Overview</h2>
+                    <p>Live summary of collected community signals.</p>
+                </div>
+
+                <span class="live-indicator">
+                    <span class="status-dot"></span> LIVE MONITORING
+                </span>
+            </div>
+
+
+            <!-- METRICS -->
+            <div class="metrics-grid">
+
+                <div class="metric-card">
+                    <div class="metric-top">
+                        <span>Total Reports</span>
+                        <span class="metric-icon blue">▤</span>
+                    </div>
+                    <h2 id="totalReports">0</h2>
+                    <small>Community signals collected</small>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-top">
+                        <span>Active Warnings</span>
+                        <span class="metric-icon cyan">◉</span>
+                    </div>
+                    <h2 id="activeAlerts">0</h2>
+                    <small>Patterns requiring attention</small>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-top">
+                        <span>High Severity</span>
+                        <span class="metric-icon orange">⚠</span>
+                    </div>
+                    <h2 id="highSeverity">0</h2>
+                    <small>High-priority reports</small>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-top">
+                        <span>Critical Patterns</span>
+                        <span class="metric-icon red">✳</span>
+                    </div>
+                    <h2 id="criticalAlerts">0</h2>
+                    <small>Patterns needing urgent review</small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- INTELLIGENCE -->
+        <section id="intelligence" class="intelligence-stack">
+
+            <div class="panel chart-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Signal Intelligence</h2>
+                        <p>Distribution of reported issue categories.</p>
+                    </div>
+
+                    <span class="panel-tag">ANALYTICS</span>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="signalChart"></canvas>
+                </div>
+
+            </div>
+
+
+            <!-- EARLY WARNINGS -->
+            <div class="panel alerts-panel" id="warnings">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Early Warnings</h2>
+                        <p>Emerging community risks, supporting evidence and recommended actions.</p>
+                    </div>
+
+                    <span class="alert-count" id="alertCount">0</span>
+                </div>
+
+                <div id="alertList" class="alert-list">
+                    <p class="empty-state">Loading intelligence...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+<!-- LOCATION INTELLIGENCE -->
+<section class="panel" id="locationIntelligence">
+
+    <div class="panel-heading">
+        <div>
+            <h2>Location Intelligence</h2>
+            <p>Community risk signals by neighbourhood.</p>
+        </div>
+        <span class="panel-tag">LIVE ANALYSIS</span>
+    </div>
+
+    <div id="locationList">
+        <p class="empty-state">Loading location data...</p>
+    </div>
+
+</section>
+
+<!-- COMMUNITY SIGNAL TIMELINE -->
+<section class="panel timeline-panel" id="timeline">
+
+    <div class="panel-heading">
+        <div>
+            <h2>Community Signal Timeline</h2>
+            <p>Track how reported issues develop over time.</p>
+        </div>
+
+        <span class="panel-tag">7-DAY HISTORY</span>
+    </div>
+
+    <div id="signalTimeline" class="signal-timeline">
+        <p class="empty-state">Loading timeline...</p>
+    </div>
+
+</section>
+
+
+        <!-- REPORTS -->
+        <section id="reports" class="panel reports-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>Community Signal Reports</h2>
+                    <p>Individual reports received by the system.</p>
+                </div>
+
+                <span class="panel-tag">REPORT LOG</span>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>REPORTER</th>
+                            <th>CATEGORY</th>
+                            <th>LOCATION</th>
+                            <th>DESCRIPTION</th>
+                            <th>SEVERITY</th>
+                            <th>DATE</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="reportTable">
+                        <tr>
+                            <td colspan="6" class="empty-state">
+                                Loading reports...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            <span>SILENT SIGNAL © 2026</span>
+            <span>DETECT PROBLEMS BEFORE THEY BECOME EMERGENCIES.</span>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- SUBMIT REPORT MODAL -->
+<div class="modal-overlay" id="reportModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+            <div>
+                <p class="eyebrow">COMMUNITY INTELLIGENCE</p>
+                <h2>Submit a Signal</h2>
+                <p>Report an emerging issue in your community.</p>
+            </div>
+
+            <button class="close-btn" onclick="closeModal()">×</button>
+        </div>
+
+
+        <form id="reportForm">
+
+            <label>Reporter Type</label>
+            <select name="reporter" required>
+                <option value="">Select reporter</option>
+                <option>Household</option>
+                <option>School</option>
+                <option>Clinic</option>
+            </select>
+
+
+            <label>Issue Category</label>
+            <select name="category" required>
+                <option value="">Select category</option>
+                <option>Water Shortage</option>
+                <option>Sanitation</option>
+                <option>Water Quality</option>
+            </select>
+
+
+            <label>Community / Location</label>
+            <input
+                type="text"
+                name="location"
+                placeholder="e.g. Greenfield"
+                maxlength="80"
+                required
+            >
+
+
+            <label>Describe the Situation</label>
+            <textarea
+                name="description"
+                placeholder="What is happening?"
+                maxlength="500"
+                required
+            ></textarea>
+
+
+            <label>Severity</label>
+            <select name="severity" required>
+                <option value="">Select severity</option>
+                <option>Low</option>
+                <option>Medium</option>
+                <option>High</option>
+            </select>
+
+
+            <p id="formMessage"></p>
+
+            <button type="submit" class="primary-btn submit-btn">
+                Submit Report →
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
