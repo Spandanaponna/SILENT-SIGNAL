@@ -1,6 +1,7 @@
 import sqlite3
+import os
 
-DATABASE = "silent_signal.db"
+DATABASE = "/tmp/silent_signal.db" if os.environ.get("VERCEL") else "silent_signal.db"
 
 
 def connect_db():

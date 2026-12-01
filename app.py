@@ -3,6 +3,8 @@ from database import connect_db, initialize_db
 from detector import analyze_signals, detect_trend
 
 app = Flask(__name__)
+# Initialize database when the application starts
+initialize_db()
 
 
 # PUBLIC WEBSITE
@@ -170,6 +172,5 @@ def verify_alert(alert_id):
 
 
 if __name__ == "__main__":
-    initialize_db()
     analyze_signals()
     app.run(debug=True)
